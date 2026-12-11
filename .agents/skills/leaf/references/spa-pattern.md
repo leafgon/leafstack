@@ -5,6 +5,7 @@
 - Scope and evidence
 - Architecture
 - Delivery strategies
+- Starter templates
 - Graph topology
 - HTML document contract
 - Navigation and homing
@@ -55,6 +56,22 @@ Choose one of these strategies deliberately:
 A hybrid can inline the critical shell, logo, and error state while loading
 versioned CSS or JavaScript. Avoid an unversioned mixture whose graph and assets
 can become incompatible.
+
+## Starter templates
+
+Use these runtime DTO fixtures as concrete SPA scaffolds recovered from the
+current `breezyforest` namespace examples:
+
+- `references/examples/spa-html-loader.runtime-dto.json` mirrors
+  `breezyforest/guides`, where inline HTML boots, fetches hosted content, and
+  emits navigation bottles through `doelementio`/`doscreenio`.
+- `references/examples/spa-html-inline.runtime-dto.json` mirrors
+  `breezyforest/lax`, where the full UI and client script are embedded directly
+  in `leafelement(html)`.
+
+Treat these as evidence-backed starting points. Before publishing a new SPA,
+replace namespace- and asset-specific values, then re-run the normal runtime
+DTO and graph preflight checks.
 
 ## Graph topology
 
