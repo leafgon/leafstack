@@ -53,6 +53,12 @@ For end-user SPA authoring, read the
 [SPA skill for end users](docs/SPA_SKILL_FOR_END_USERS.md), then follow the
 [breezyforest/guides tutorial](docs/TUTORIAL_WEB_APP_BREEZYFOREST_GUIDES.md).
 
+## Documentation
+
+- [SPA skill for end users](docs/SPA_SKILL_FOR_END_USERS.md)
+- [Tutorial: web app with `breezyforest/guides` reference](docs/TUTORIAL_WEB_APP_BREEZYFOREST_GUIDES.md)
+- [Releasing](docs/RELEASING.md)
+
 ## Runtime DTO quick kit
 
 For executable local graph fixtures (especially benchmark workflows), use the
