@@ -9,7 +9,7 @@ import { summarizeRuntimeFailure } from "./lib/runtime-error-diagnostics.mjs";
 
 const usage = () => {
   console.error(
-    "usage: run-leaf-graph.mjs --graph <graph.json> [--input <input.json>] [--refnode <node-uuid>] [--version <npm-version>] [--ghostos-dir <source-dir>] [--skip-version-check] [--quiet] [--error-json] [--json-indent <n>] [--log-file <path>]",
+    "usage: run-leaf-graph.mjs --graph <graph.json> [--input <input.json>] [--refnode <node-uuid>] [--runtime-options <runtime-options.json>] [--runtime-config <runtime-config.json>] [--version <npm-version>] [--ghostos-dir <source-dir>] [--skip-version-check] [--quiet] [--error-json] [--json-indent <n>] [--log-file <path>]",
   );
 };
 
@@ -27,6 +27,8 @@ const parseArgs = (argv) => {
     "--graph",
     "--input",
     "--refnode",
+    "--runtime-options",
+    "--runtime-config",
     "--version",
     "--ghostos-dir",
     "--json-indent",
@@ -66,6 +68,8 @@ const parseArgs = (argv) => {
     graph: resolve(options.graph),
     input: options.input ? resolve(options.input) : null,
     refnode: options.refnode,
+    runtimeOptionsPath: options["runtime-options"] ? resolve(options["runtime-options"]) : null,
+    runtimeConfigPath: options["runtime-config"] ? resolve(options["runtime-config"]) : null,
     version: options.version,
     ghostosDir: options["ghostos-dir"] ? resolve(options["ghostos-dir"]) : null,
     skipVersionCheck: Boolean(options["skip-version-check"]),
@@ -92,6 +96,28 @@ const resolveNpmVersion = (versionSpec) => {
 };
 
 const extractGraph = (payload) => payload?.data?.graph ?? payload?.graph ?? payload;
+
+const isPlainObject = (value) => {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    !Array.isArray(value) &&
+    value.constructor === Object
+  );
+};
+
+const parseJsonObject = (raw, label) => {
+  let parsed;
+  try {
+    parsed = JSON.parse(raw);
+  } catch (error) {
+    throw new Error(`${label} must be valid JSON: ${error.message}`);
+  }
+  if (!isPlainObject(parsed)) {
+    throw new Error(`${label} must decode to a JSON object`);
+  }
+  return parsed;
+};
 
 const truncateText = (value, maxChars = 1200) => {
   if (typeof value !== "string") return "";
@@ -224,6 +250,25 @@ try {
   }
   if (typeof options.refnode === "string" && options.refnode.length > 0) {
     runtimeOptions.refnode = options.refnode;
+  }
+
+  if (options.runtimeOptionsPath) {
+    const runtimeOptionsPatch = parseJsonObject(
+      await readFile(options.runtimeOptionsPath, "utf8"),
+      "--runtime-options",
+    );
+    Object.assign(runtimeOptions, runtimeOptionsPatch);
+  }
+
+  if (options.runtimeConfigPath) {
+    const runtimeConfigPatch = parseJsonObject(
+      await readFile(options.runtimeConfigPath, "utf8"),
+      "--runtime-config",
+    );
+    const mergedRuntimeConfig = isPlainObject(runtimeOptions.runtimeconfig)
+      ? { ...runtimeOptions.runtimeconfig, ...runtimeConfigPatch }
+      : runtimeConfigPatch;
+    runtimeOptions.runtimeconfig = mergedRuntimeConfig;
   }
 
   let output;

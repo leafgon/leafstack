@@ -1,0 +1,13 @@
+{
+  "blobExecutionContext": {
+    "tenantId": "breezyforest",
+    "graphDomainId": "breezyforest",
+    "graphAppId": "test2",
+    "providerGraphDomainId": "breezyforest",
+    "providerGraphAppId": "test1",
+    "blobElementId": "19e2327d-a63a-4a5e-b13c-ea6340f763ac",
+    "callerLeafspellNodeId": "afe338fe-d749-4f7c-84a0-51eb78e01338",
+    "callerLeafgraphNodeId": "480da31b-66d8-4fd2-bfa3-11d77da05429",
+    "actorRef": "user:joker-runtime-harness"
+  }
+}

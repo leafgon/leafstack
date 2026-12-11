@@ -219,7 +219,17 @@ node .agents/skills/leaf/scripts/inspect-leaf-graph.mjs path/to/graph.json
 
 ### Reproduce browser `leafspelldef` test invocation locally
 
-Run a general-purpose harness that emulates browser menu/test payload wiring:
+Run a general-purpose harness that emulates browser Joker menu/test payload wiring:
+
+```bash
+node .agents/skills/leaf/scripts/run-joker-runtime-test.mjs \
+  --graph sessions/breezyforest-tests.graph.json \
+  --target-nodeuuid ce36aee2-7e1e-4a84-ba65-6db66e0da0cb \
+  --entry-spellname test-hpc-element \
+  --input sessions/hpc-intent.json
+```
+
+Or use the lower-level spelldef harness directly:
 
 ```bash
 node .agents/skills/leaf/scripts/run-leafspelldef-test.mjs \
@@ -230,7 +240,13 @@ node .agents/skills/leaf/scripts/run-leafspelldef-test.mjs \
 ```
 
 Use `--variant cast-spell` for direct wildcard dispatch payload construction.
-See the [spelldef test harness reference](.agents/skills/leaf/references/spelldef-test-harness.md).
+Use `--runtime-config <json>` to inject browser-host runtime context
+(`runtimeconfig`) for cases like delegated blob tests.
+
+See:
+
+- [Joker runtime harness reference](.agents/skills/leaf/references/joker-runtime-test-harness.md)
+- [Spelldef test harness reference](.agents/skills/leaf/references/spelldef-test-harness.md)
 
 ### Plan and apply graph changes
 

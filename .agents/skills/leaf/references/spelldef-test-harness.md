@@ -13,6 +13,14 @@ The harness wraps `run-leaf-graph.mjs`, so it keeps the same GhostOS version
 checks and supports `--version`, `--ghostos-dir`, `--skip-version-check`,
 `--quiet`, `--error-json`, `--json-indent`, and `--log-file`.
 
+It also forwards runtime override flags:
+
+- `--runtime-options <runtime-options.json>`
+- `--runtime-config <runtime-config.json>`
+
+Use these to inject browser-host runtime context (for example
+`blobExecutionContext` for delegated blob calls) without editing the graph.
+
 ## What it emulates
 
 - **`menu-test` (default)**: builds input as browser menu/test flows normally do:
@@ -80,6 +88,10 @@ The harness emits JSON with:
   runtime output)
 
 Use `run.output` for exact runtime evidence.
+
+For a Joker-focused entrypoint, use
+`run-joker-runtime-test.mjs` and see
+[joker-runtime-test-harness.md](joker-runtime-test-harness.md).
 
 ## Requirements and boundaries
 

@@ -10,7 +10,7 @@ const UUID_RE =
 
 const usage = () => {
   console.error(
-    "usage: run-leafspelldef-test.mjs --graph <graph.json> --target-nodeuuid <leafspelldef-uuid> (--entry-refnode <node-uuid> | --entry-spellname <spellname>) [--variant <menu-test|cast-spell>] [--input <input.json>] [run-leaf-graph options]",
+    "usage: run-leafspelldef-test.mjs --graph <graph.json> --target-nodeuuid <leafspelldef-uuid> (--entry-refnode <node-uuid> | --entry-spellname <spellname>) [--variant <menu-test|cast-spell>] [--input <input.json>] [--runtime-options <runtime-options.json>] [--runtime-config <runtime-config.json>] [run-leaf-graph options]",
   );
 };
 
@@ -31,6 +31,8 @@ const parseArgs = (argv) => {
     "--entry-spellname",
     "--variant",
     "--input",
+    "--runtime-options",
+    "--runtime-config",
     "--version",
     "--ghostos-dir",
     "--json-indent",
@@ -89,6 +91,8 @@ const parseArgs = (argv) => {
     entrySpellname,
     variant,
     input: options.input ? resolve(options.input) : null,
+    runtimeOptionsPath: options["runtime-options"] ? resolve(options["runtime-options"]) : null,
+    runtimeConfigPath: options["runtime-config"] ? resolve(options["runtime-config"]) : null,
     version: options.version,
     ghostosDir: options["ghostos-dir"] ? resolve(options["ghostos-dir"]) : null,
     skipVersionCheck: Boolean(options["skip-version-check"]),
@@ -244,6 +248,8 @@ try {
   const childArgs = ["--graph", options.graph, "--input", generatedInputPath, "--refnode", entryRefnode];
   if (options.version) childArgs.push("--version", options.version);
   if (options.ghostosDir) childArgs.push("--ghostos-dir", options.ghostosDir);
+  if (options.runtimeOptionsPath) childArgs.push("--runtime-options", options.runtimeOptionsPath);
+  if (options.runtimeConfigPath) childArgs.push("--runtime-config", options.runtimeConfigPath);
   if (options.skipVersionCheck) childArgs.push("--skip-version-check");
   if (options.quiet) childArgs.push("--quiet");
   if (options.errorJson) childArgs.push("--error-json");
@@ -273,6 +279,8 @@ try {
       entryRefnode,
       entrySpellname: options.entrySpellname ?? null,
       sourceInputPath: options.input,
+      runtimeOptionsPath: options.runtimeOptionsPath,
+      runtimeConfigPath: options.runtimeConfigPath,
       generatedInputPath,
     },
     run: parsedRun,

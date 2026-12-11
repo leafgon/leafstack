@@ -1,0 +1,9 @@
+{
+  "_bname": "blob-fetch",
+  "_content": {
+    "schemaVersion": "ghostos.blob_fetch_bottle.v1",
+    "blobElementId": "19e2327d-a63a-4a5e-b13c-ea6340f763ac",
+    "objectId": "report",
+    "inlineJson": true
+  }
+}

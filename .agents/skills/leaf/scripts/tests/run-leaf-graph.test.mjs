@@ -195,3 +195,72 @@ test("run-leaf-graph emits compact JSON diagnostics on runtime failure", async (
     await rm(temporaryDirectory, { recursive: true, force: true });
   }
 });
+
+test("run-leaf-graph merges runtime options and runtime config payloads", async () => {
+  const temporaryDirectory = await mkdtemp(join(skillDirectory, ".run-leaf-graph-test-"));
+  const fakeGhostosDirectory = join(temporaryDirectory, "ghostos");
+  const graphPath = join(temporaryDirectory, "graph.json");
+  const runtimeOptionsPath = join(temporaryDirectory, "runtime-options.json");
+  const runtimeConfigPath = join(temporaryDirectory, "runtime-config.json");
+
+  try {
+    await mkdir(join(fakeGhostosDirectory, "src"), { recursive: true });
+    await writeFile(
+      join(fakeGhostosDirectory, "package.json"),
+      `${JSON.stringify({ name: "ghostos", version: ghostosLatest, type: "module" }, null, 2)}\n`,
+      "utf8",
+    );
+    await writeFile(
+      join(fakeGhostosDirectory, "src", "index.core.js"),
+      `export const executeLEAFGraph = async (_graph, _input, options = {}) => ({ seenOptions: options });\n`,
+      "utf8",
+    );
+
+    await writeFile(
+      graphPath,
+      `${JSON.stringify({ domain: "example", appid: "fixture", nodes: [] }, null, 2)}\n`,
+      "utf8",
+    );
+    await writeFile(
+      runtimeOptionsPath,
+      `${JSON.stringify({ hostdomain: "breezyforest", runtimeconfig: { first: true } }, null, 2)}\n`,
+      "utf8",
+    );
+    await writeFile(
+      runtimeConfigPath,
+      `${JSON.stringify({ second: true }, null, 2)}\n`,
+      "utf8",
+    );
+
+    const result = await run([
+      "--graph",
+      graphPath,
+      "--refnode",
+      "entry-node",
+      "--runtime-options",
+      runtimeOptionsPath,
+      "--runtime-config",
+      runtimeConfigPath,
+      "--ghostos-dir",
+      fakeGhostosDirectory,
+      "--version",
+      ghostosLatest,
+    ]);
+
+    assert.equal(result.status, 0, result.stderr);
+    const output = JSON.parse(result.stdout);
+    assert.deepEqual(output.runtimeOptions, {
+      domain: "example",
+      appid: "fixture",
+      refnode: "entry-node",
+      hostdomain: "breezyforest",
+      runtimeconfig: {
+        first: true,
+        second: true,
+      },
+    });
+    assert.deepEqual(output.output.seenOptions, output.runtimeOptions);
+  } finally {
+    await rm(temporaryDirectory, { recursive: true, force: true });
+  }
+});
