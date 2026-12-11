@@ -27,10 +27,10 @@ const runScript = (scriptPath, args) =>
     child.on("close", (status) => resolveChild({ status, stdout, stderr }));
   });
 
-const readRequestExpression = async (graphPath) => {
+const readNodeExpression = async (graphPath, nodeUuid) => {
   const graph = JSON.parse(await readFile(graphPath, "utf8"));
-  const reqHttp = graph.nodes.find((node) => node.uuid === "REQ_HTTP");
-  const decoded = JSON.parse(Buffer.from(String(reqHttp.data), "base64").toString("utf8"));
+  const node = graph.nodes.find((candidate) => candidate.uuid === nodeUuid);
+  const decoded = JSON.parse(Buffer.from(String(node.data), "base64").toString("utf8"));
   return String(decoded?.leaf?.logic?.args?.lispexpression ?? "");
 };
 
@@ -67,6 +67,14 @@ test("scaffold-runtime-dto emits a valid runtime DTO template", async () => {
     assert.equal(graph.domain, "sample-domain");
     assert.equal(graph.appid, "sample-app");
     assert.equal(graph.nodes[2].leafnodetype, "leafelement");
+
+    const requestExpression = await readNodeExpression(outputPath, "REQ_HTTP");
+    assert.ok(requestExpression.includes("\n"));
+    assert.ok(requestExpression.includes("  (def request"));
+
+    const parseExpression = await readNodeExpression(outputPath, "PARSE_HTTP");
+    assert.ok(parseExpression.includes("\n"));
+    assert.ok(parseExpression.includes("  (def payloadzero"));
   } finally {
     await rm(temporaryDirectory, { recursive: true, force: true });
   }
@@ -87,7 +95,7 @@ test("scaffold-runtime-dto omits operationId by default", async () => {
     ]);
 
     assert.equal(scaffoldResult.status, 0, scaffoldResult.stderr);
-    const requestExpression = await readRequestExpression(outputPath);
+    const requestExpression = await readNodeExpression(outputPath, "REQ_HTTP");
     assert.ok(requestExpression.includes(':operation "add"'));
     assert.ok(!requestExpression.includes(":operationId"));
   } finally {
