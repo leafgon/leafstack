@@ -35,6 +35,10 @@ after either approach to confirm that the composition meets the domain rules.
 
 ## Compose calls and route bottles
 
+Use the canonical call model in
+[spell-abstraction-model.md](spell-abstraction-model.md) when deciding whether
+to keep a call local or import a provider namespace.
+
 Put each `leafspell` on its caller's data path. A local call resolves the name
 in the current namespace. For a remote call, lambda-link a `leafgraph` to the
 `leafspell`, set `graphaddrstr` to the provider namespace, and use the exported
@@ -43,6 +47,15 @@ in the current namespace. For a remote call, lambda-link a `leafgraph` to the
 `leafgraph` with `graphaddrstr: "breezyforest/tests2"` linked to a call to
 `test-remote-spell`. Verify the provider export and the caller's access.
 See [namespace resolution and import ownership](data-workflows.md#resolve-and-invoke-spells-across-graph-namespaces).
+
+Current GhostOS name resolution is precedence-based, not a strict
+namespace-origin guard. To avoid ambiguous resolution, keep spell names unique
+within each call owner and always use an explicit `leafgraph` import when the
+intended provider is external.
+
+Input arriving at a `leafspell` flows into the resolved callee default dataflow.
+If the callee graph has `leafinflowport` wired on the execution path, that
+inport receives the caller payload directly.
 
 For an exclusive decision, classify the input once into a named bottle. Give
 each branch a `leafgateflow` whose `keyname` matches that bottle name and whose

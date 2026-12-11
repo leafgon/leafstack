@@ -120,6 +120,7 @@ Use this skill package as the reference set:
 - `SKILL.md`: workflow contract, safety rules, and handoff requirements.
 - `references/leaf-server-api.md`: concrete `/qmgraphql` query + mutation patterns.
 - `references/graph-runtime.md`: graph shape, runtime invariants, and inspection workflow.
+- `references/spell-abstraction-model.md`: canonical `leafspell`/`leafspelldef` abstraction model, cross-namespace import topology, and input propagation semantics.
 - `references/jsonld-workflow.md`: JSON-LD source authoring and deterministic conversion into executable transport DTO JSON.
 - `references/offline-validation.md`: task-pack DAG contract and acceptance vector validation workflow.
 - `references/multi-graph-batches.md`: batch manifest, digest review, and ordered applies.
