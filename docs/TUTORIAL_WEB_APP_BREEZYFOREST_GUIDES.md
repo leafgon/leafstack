@@ -71,6 +71,33 @@ Expected output from your agent:
 - identified main graph entry path,
 - any missing SPA pieces (e.g., gate/transform/href path).
 
+## Step 2.5: Run an abstraction quickcheck
+
+Before planning mutations, confirm the spell abstraction model explicitly:
+
+- For same-namespace spell calls, use `leafspell` on the data path without a
+  `leafgraph` import.
+- For cross-namespace spell calls, lambda-link one explicit `leafgraph` import
+  to the caller-owned `leafspell` and set `graphaddrstr` to the provider
+  namespace.
+- Confirm caller input into `leafspell` is expected to flow into the callee
+  default graph input path (`leafinflowport`, when present).
+- Check for name collisions: current runtime resolution is precedence-based.
+  If two spellbooks expose the same `spellname`, the wrong callee can resolve.
+- Keep spell contracts and test cases in anchored notes on the owning
+  `leafspelldef`.
+
+Reference:
+
+- `.agents/skills/leaf/references/spell-abstraction-model.md`
+
+Use a prompt like:
+
+> Perform an abstraction quickcheck for `<your-domain>/<your-appid>`: list
+> every `leafspell`, whether it is local or external, linked `leafgraph`
+> provider (if any), expected callee `leafspelldef`, and any ambiguous
+> `spellname` collisions.
+
 ## Step 3: Ask for a safe change plan first
 
 Use a prompt like:

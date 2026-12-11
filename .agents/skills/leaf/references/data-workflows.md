@@ -108,6 +108,10 @@ session-active main graph. Do not leave reusable helpers orphaned on the page.
 
 ### Resolve and invoke spells across graph namespaces
 
+For the complete abstraction model (same-namespace vs external imports,
+input propagation into callee inports, and runtime name-resolution caveats),
+read [spell-abstraction-model.md](spell-abstraction-model.md).
+
 Place `leafspell` in the data path:
 
 ```text

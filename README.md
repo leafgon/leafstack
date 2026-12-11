@@ -46,6 +46,8 @@ For a new workflow, start with the outcome, routing rules, and named spell
 contracts. The [workflow design guide](.agents/skills/leaf/references/workflow-design.md)
 covers composing calls before their definitions exist, cross-namespace calls,
 and recording test cases on the graph.
+For unambiguous spell invocation topology, also read the
+[spell abstraction model](.agents/skills/leaf/references/spell-abstraction-model.md).
 
 ## Runtime DTO quick kit
 
@@ -307,6 +309,8 @@ artifacts belong in ignored `artifacts/` or `.tmp/`, not in commits.
 - [Token lifecycle and scopes](.agents/skills/leaf/references/api-tokens.md)
 - [Graph API CRUD](.agents/skills/leaf/references/leaf-server-api.md)
 - [Graph runtime model](.agents/skills/leaf/references/graph-runtime.md)
+- [Spell abstraction model](.agents/skills/leaf/references/spell-abstraction-model.md)
+- [Data workflow patterns](.agents/skills/leaf/references/data-workflows.md)
 - [LEAFlisp](.agents/skills/leaf/references/leaflisp.md)
 - [Elements catalogue](.agents/skills/leaf/references/leafelements.md)
 - [SPA host pattern](.agents/skills/leaf/references/spa-pattern.md)
