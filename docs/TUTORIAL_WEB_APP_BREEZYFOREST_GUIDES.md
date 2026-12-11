@@ -23,6 +23,8 @@ Reference example namespace:
 A minimal guides web app flow:
 
 - a page shell rendered in the LEAF editor/browser session,
+- an ElementIO bridge installed in the page so `doelementio`/`doscreenio`
+  emit host-readable bottles,
 - topic links/cards,
 - a navigation event bottle from HTML click handlers,
 - LEAF graph wiring that handles the bottle and routes to an href target.
@@ -108,6 +110,42 @@ Use a prompt like:
 > first (no remote apply).
 
 This keeps the first iteration reviewable and avoids direct live mutation.
+
+## Step 3.5: Pick your ElementIO bridge import path
+
+For browser-side event emission from `leafelement(html)`, install the bridge
+using one of these import paths:
+
+- If your runtime already depends on `ghostos`, import from `ghostos/elementio`.
+- For a standalone package, use `@leafgon/elementio`.
+- For native browser ESM without npm install, use a pinned CDN URL.
+
+Examples:
+
+```js
+import { installElementIOBridge } from "ghostos/elementio";
+```
+
+```js
+import { installElementIOBridge } from "@leafgon/elementio";
+```
+
+```html
+<script type="module">
+  import { installElementIOBridge } from "https://esm.sh/@leafgon/elementio@0.2.41";
+  installElementIOBridge({ id: "guides-frame" });
+</script>
+```
+
+```html
+<script type="module">
+  import { installElementIOBridge } from "https://cdn.jsdelivr.net/npm/@leafgon/elementio@0.2.41/+esm";
+  installElementIOBridge({ id: "guides-frame" });
+</script>
+```
+
+Pin exact versions in CDN imports. `jsDelivr` mirrors npm packages
+automatically after publish.
 
 ## Step 4: Implement navigation bottle pattern
 
