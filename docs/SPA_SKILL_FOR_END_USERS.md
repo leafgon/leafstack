@@ -21,8 +21,14 @@ For a full tutorial walk-through, see
 
 ```text
 leaflisp(html source) -> leafelement(html) -> leafspelldef(app)
-leafinflowport -> leafspell(app) -> gate(elementio) -> transform -> gate(href-request) -> leafelement(href)
+leafinflowport -> leafspell(app) -> gate(screenio) -> leafspell(show)
+                                -> gate(elementio) -> transform -> gate(href-request) -> leafelement(href)
 ```
+
+For spell-defined interactive listeners that must stay active across repeated
+UI events, use a `leafloopyspell` with an `await` lambda that returns `false`
+until you intentionally want to stop. Main (unanchored) runtime components
+already run under host main-loop control and usually do not need this wrapper.
 
 ## Bridge bootstrap options
 

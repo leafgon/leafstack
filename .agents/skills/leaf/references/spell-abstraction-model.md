@@ -94,5 +94,22 @@ same `spellname`.
 5. If the wrong callee runs, check for spellname collisions and apply explicit
    import scoping.
 
+## Joker/menu-test vs continuous listeners
+
+The browser/Joker `leafspelldef` test path is a single invocation flow. It is
+good for validating one input/output contract, but not sufficient on its own
+for long-lived interactive listener behavior.
+
+When a spell-defined UI flow must keep consuming repeated `elementio` events,
+use a `leafloopyspell` pattern in the spell implementation component and drive
+its `await` lambda explicitly:
+
+- `await` returns `false`: keep subscription running.
+- `await` returns `true`: exit current loop/subscription.
+
+For unanchored main runtime components, host main-loop control already sustains
+execution, so an extra loopy wrapper is usually unnecessary unless you need
+per-iteration loop control semantics.
+
 For wildcard runtime-node dispatch (`leafspell("{*}")`), see
 `data-workflows.md#dispatch-by-runtime-node-uuid-with-leafspell`.
