@@ -171,6 +171,14 @@ leafspell(app) -> gate(elementio) -> transforms/handlers
 If you are running the flow via a `leafspelldef` test (Joker/menu-test) and
 need continuous listener behavior, wrap the listener path in `leafloopyspell`
 with an `await` lambda returning `false` until explicit stop criteria are met.
+In current runtime behavior:
+
+- `await` mode exits on `await=true` **or** timeout.
+- default timeout is `60s`.
+- you can override timeout with labels such as `forever:60s`, `forever:1m`,
+  or `forever:2h`.
+- `bypass` still invokes lambda logic but emits original inport data.
+
 Unanchored main runtime graphs already have main-loop control and usually do
 not need this extra loopy wrapper.
 
