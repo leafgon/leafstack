@@ -26,9 +26,24 @@ leafinflowport -> leafspell(app) -> gate(screenio) -> leafspell(show)
 ```
 
 For spell-defined interactive listeners that must stay active across repeated
-UI events, use a `leafloopyspell` with an `await` lambda that returns `false`
-until you intentionally want to stop. Main (unanchored) runtime components
-already run under host main-loop control and usually do not need this wrapper.
+UI events, use `leafloopyspell`. Main (unanchored) runtime components already
+run under host main-loop control and usually do not need this wrapper.
+
+### `leafloopyspell` behavior reference
+
+- Branch selection is mutually exclusive: if `_default` exists, it runs;
+  `await` is used only when `_default` is absent.
+- Default mode (no `bypass` label):
+  `inport -> invoke(lambda) -> invoke output to outport`.
+- `bypass` mode:
+  `inport -> invoke(lambda) -> original inport data to outport`.
+- `await` mode exit condition is:
+  `await lambda returns true OR timeout reached`.
+- `await` mode always has timeout enabled:
+  - default: `60s`
+  - override with `forever:60s`, `forever:1m`, `forever:2h`.
+- `forever` in `_default` mode keeps listener semantics data-triggered
+  (one invoke per incoming trigger) and still enforces timeout.
 
 ## Bridge bootstrap options
 
