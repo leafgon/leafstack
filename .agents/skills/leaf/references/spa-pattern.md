@@ -91,9 +91,9 @@ leaflisp(template input) --data-------+
 
 main component
 
-leafinflowport --data--> leafspell(app) --data--> leafgateflow(screenio)
-                                                 --data--> leafspell(show)
-leafgraph(stdio) -----------------------lambda------------> leafspell(show)
+leafinflowport --data--> leafspell(app) --data--> leafgateflow(screenio) --> leafspell(show)
+                                           \-> leafgateflow(elementio) --> handlers / transforms
+leafgraph(stdio) --------------------------lambda-----------------------> leafspell(show)
 ```
 
 The HTML source LEAFlisp commonly evaluates to:
@@ -127,6 +127,30 @@ Apply all normal graph invariants, especially these:
   direct UI side channel.
 - Allow leaf-server to materialize server-owned fields such as `leaf.object`;
   re-query and verify them after mutation.
+- Do not route mixed app output directly to `leafspell(show)`. Gate `screenio`
+  first so only render descriptors reach the display spell.
+
+### Continuous interactive listeners
+
+`leafspelldef` menu/Joker tests are single invocations: they execute with one
+test input and can complete after the first emitted event. For interactive UI
+patterns that must keep listening to ongoing `elementio` events inside a spell
+component, keep the subscription alive with `leafloopyspell`.
+
+Observed working pattern from `breezyforest/test3` (`test-loopy-ui`):
+
+```text
+leafspell(test3-html-element) --data--> leaflisp(probe inport) --data--> leafloopyspell --> outflow
+leaflisp(false) --lambda--> leaflabel(await) --lambda--> leafloopyspell
+```
+
+With an `await` lambda that evaluates to `false`, the loopy subscription stays
+active and continues to accept new interaction events. Return `true` from
+`await` when you explicitly want the loop to stop.
+
+By contrast, an unanchored main graph already runs under the host main-loop
+control and usually does not need an extra loopy wrapper just to keep UI
+interactions alive.
 
 The public route is deployment-specific. A common route shape is
 `/nav/<domain-id>/<app-id>`, while the graph address remains

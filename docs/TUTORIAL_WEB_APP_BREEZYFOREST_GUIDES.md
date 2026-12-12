@@ -161,6 +161,19 @@ html click -> doelementio/doscreenio
 -> leafelement(href)
 ```
 
+Keep render and interaction lanes separated in the main graph:
+
+```text
+leafspell(app) -> gate(screenio) -> leafspell(show)
+leafspell(app) -> gate(elementio) -> transforms/handlers
+```
+
+If you are running the flow via a `leafspelldef` test (Joker/menu-test) and
+need continuous listener behavior, wrap the listener path in `leafloopyspell`
+with an `await` lambda returning `false` until explicit stop criteria are met.
+Unanchored main runtime graphs already have main-loop control and usually do
+not need this extra loopy wrapper.
+
 For topic clicks in your own namespace, emitted URL patterns should target your
 namespace, e.g.:
 
@@ -244,6 +257,8 @@ Good follow-up improvements:
 - `401`/`403`: token missing scope or account lacks namespace permission.
 - Graph updates but UI unchanged: browser tab still on stale session, refresh.
 - Navigation click does nothing: verify bottle name/path and gate wiring.
+- Render payload traced but page still blank: verify `screenio` is gated to
+  `show` (avoid direct mixed-output wiring to `show`).
 - Unexpected side effects: revert with a reviewed inverse patch and re-query.
 
 ## Security reminders
